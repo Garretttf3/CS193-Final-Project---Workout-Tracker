@@ -17,6 +17,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        // Load existing records before the user starts logging new workouts.
         loadWorkouts();
 
         boolean running = true;
@@ -69,16 +70,17 @@ public class Main {
 
             System.out.print("Date (YYYY-MM-DD): ");
             LocalDate date = LocalDate.parse(scanner.nextLine());
-
-            Workout workout = new Workout(
-                    exercise, sets, reps, weight, date);
+            // The constructor checks the values before the workout is saved.
+            Workout workout = new Workout(exercise, sets, reps, weight, date);
 
             workouts.add(workout);
+            // Save after each entry so workouts are not lost when exiting.
             saveWorkouts();
 
             System.out.println("Workout logged successfully.");
 
         } catch (NumberFormatException | DateTimeParseException e) {
+            // Invalid numbers and dates should not close the program.
             System.out.println("Invalid number or date.");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
@@ -99,6 +101,7 @@ public class Main {
     }
 
     private static void saveWorkouts() {
+        // Rewrite the CSV with the current list to keep the file updated.
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
 
             for (Workout workout : workouts) {
@@ -117,6 +120,7 @@ public class Main {
     }
 
     private static void loadWorkouts() {
+        // Clear the list to avoid duplicates if this method runs again.
         workouts.clear();
 
         try (BufferedReader reader =
@@ -126,12 +130,14 @@ public class Main {
 
             while ((line = reader.readLine()) != null) {
                 try {
+                    // Keep empty fields so incomplete records can be detected.
                     String[] data = line.split(",", -1);
 
                     if (data.length != 5) {
                         continue;
                     }
 
+                    // Use the constructor to validate saved records as well.
                     Workout workout = new Workout(
                             data[1],
                             Integer.parseInt(data[2]),
@@ -143,17 +149,18 @@ public class Main {
                     workouts.add(workout);
 
                 } catch (IllegalArgumentException e) {
+                    // Skip bad records without losing the rest of the file.
                     System.out.println("Skipping invalid record.");
                 }
             }
 
         } catch (FileNotFoundException e) {
+            // The file will not exist until the first workout is saved.
 
         } catch (IOException e) {
             System.out.println("Error loading workouts.");
         }
     }
-
 
     private static void showWeeklyStatistics() {
         if (workouts.isEmpty()) {
@@ -162,6 +169,7 @@ public class Main {
         }
 
         LocalDate today = LocalDate.now();
+        // Use Monday through Sunday as the current workout week.
         LocalDate startOfWeek = today.with(WeekFields.ISO.dayOfWeek(), 1);
         LocalDate endOfWeek = startOfWeek.plusDays(6);
 
@@ -172,10 +180,12 @@ public class Main {
 
         for (Workout workout : workouts) {
             LocalDate date = workout.getDate();
+            // Older workouts stay in history but do not affect this week's totals.
             if (!date.isBefore(startOfWeek) && !date.isAfter(endOfWeek)) {
                 exerciseCount++;
                 totalSets += workout.getSets();
                 totalReps += workout.getSets() * workout.getReps();
+                // Volume represents the total weight lifted across all repetitions.
                 totalVolume += workout.getSets() * workout.getReps() * workout.getWeight();
             }
         }
