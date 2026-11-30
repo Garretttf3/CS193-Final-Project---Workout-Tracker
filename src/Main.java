@@ -25,7 +25,7 @@ public class Main {
                     logWorkout(scanner);
                     break;
                 case "2":
-                    System.out.println("Workout history place holder.");
+                    viewWorkouts();
                     break;
                 case "3":
                     running = false;
@@ -66,6 +66,19 @@ public class Main {
             System.out.println("Invalid number or date.");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        }
+    }
+
+    private static void viewWorkouts() {
+        if (workouts.isEmpty()) {
+            System.out.println("No workouts recorded.");
+            return;
+        }
+
+        System.out.println("\nWorkout History:");
+
+        for (Workout workout : workouts) {
+            System.out.println(workout);
         }
     }
 }
