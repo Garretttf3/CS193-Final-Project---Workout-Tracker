@@ -1,3 +1,9 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -5,10 +11,13 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final String FILE_NAME = "workouts.csv";
     private static ArrayList<Workout> workouts = new ArrayList<>();
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        loadWorkouts();
+
         boolean running = true;
 
         while (running) {
@@ -60,6 +69,8 @@ public class Main {
                     exercise, sets, reps, weight, date);
 
             workouts.add(workout);
+            saveWorkouts();
+
             System.out.println("Workout logged successfully.");
 
         } catch (NumberFormatException | DateTimeParseException e) {
@@ -79,6 +90,62 @@ public class Main {
 
         for (Workout workout : workouts) {
             System.out.println(workout);
+        }
+    }
+
+    private static void saveWorkouts() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
+
+            for (Workout workout : workouts) {
+                writer.write(workout.getDate() + ","
+                        + workout.getExercise() + ","
+                        + workout.getSets() + ","
+                        + workout.getReps() + ","
+                        + workout.getWeight());
+
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error saving workouts.");
+        }
+    }
+
+    private static void loadWorkouts() {
+        workouts.clear();
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(FILE_NAME))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                try {
+                    String[] data = line.split(",", -1);
+
+                    if (data.length != 5) {
+                        continue;
+                    }
+
+                    Workout workout = new Workout(
+                            data[1],
+                            Integer.parseInt(data[2]),
+                            Integer.parseInt(data[3]),
+                            Double.parseDouble(data[4]),
+                            LocalDate.parse(data[0])
+                    );
+
+                    workouts.add(workout);
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Skipping invalid record.");
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+
+        } catch (IOException e) {
+            System.out.println("Error loading workouts.");
         }
     }
 }
