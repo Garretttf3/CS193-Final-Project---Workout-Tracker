@@ -92,10 +92,6 @@ java -cp out WorkoutTest
 
 See the full planning document: [Eisenhower Matrix.pdf](docs/Eisenhower%20Matrix.pdf)
 
-## Demo
-
-Video walkthrough: Link will be added after recording.
-
 ## Repository Structure
 
 ```text
