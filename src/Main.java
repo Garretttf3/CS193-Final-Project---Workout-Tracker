@@ -6,6 +6,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -24,7 +25,8 @@ public class Main {
             System.out.println("\nWorkout Tracker");
             System.out.println("1. Log Workout");
             System.out.println("2. View Workout History");
-            System.out.println("3. Exit");
+            System.out.println("3. Weekly Statistics");
+            System.out.println("4. Exit");
             System.out.print("Choose an option: ");
 
             String choice = scanner.nextLine();
@@ -37,6 +39,9 @@ public class Main {
                     viewWorkouts();
                     break;
                 case "3":
+                    showWeeklyStatistics();
+                    break;
+                case "4":
                     running = false;
                     break;
                 default:
@@ -147,5 +152,39 @@ public class Main {
         } catch (IOException e) {
             System.out.println("Error loading workouts.");
         }
+    }
+
+
+    private static void showWeeklyStatistics() {
+        if (workouts.isEmpty()) {
+            System.out.println("No workouts recorded.");
+            return;
+        }
+
+        LocalDate today = LocalDate.now();
+        LocalDate startOfWeek = today.with(WeekFields.ISO.dayOfWeek(), 1);
+        LocalDate endOfWeek = startOfWeek.plusDays(6);
+
+        int exerciseCount = 0;
+        int totalSets = 0;
+        int totalReps = 0;
+        double totalVolume = 0;
+
+        for (Workout workout : workouts) {
+            LocalDate date = workout.getDate();
+            if (!date.isBefore(startOfWeek) && !date.isAfter(endOfWeek)) {
+                exerciseCount++;
+                totalSets += workout.getSets();
+                totalReps += workout.getSets() * workout.getReps();
+                totalVolume += workout.getSets() * workout.getReps() * workout.getWeight();
+            }
+        }
+
+        System.out.println("\nWeekly Workout Statistics");
+        System.out.println("Week: " + startOfWeek + " to " + endOfWeek);
+        System.out.println("Exercises logged: " + exerciseCount);
+        System.out.println("Total sets: " + totalSets);
+        System.out.println("Total reps: " + totalReps);
+        System.out.printf("Total volume: %.1f lbs%n", totalVolume);
     }
 }
