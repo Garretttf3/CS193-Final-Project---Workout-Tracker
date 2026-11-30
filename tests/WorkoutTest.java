@@ -106,8 +106,7 @@ public class WorkoutTest {
 
         // Show the program output if it crashes to make debugging easier.
         if (exitCode != 0) {
-            throw new AssertionError("Program exited with code "
-                    + exitCode + "\nProgram output:\n" + output);
+            throw new AssertionError("Program exited with code " + exitCode + "\nProgram output:\n" + output);
         }
 
         return output;
