@@ -30,7 +30,9 @@ Design source: [System Diagram.drawio](docs/System%20Diagram.drawio)
 
 ## Setup
 
-The program can be compiled and run using Java. Clone the repository:
+The program requires Java JDK 17 or newer and Git. Both are already available in GitHub Codespace.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Garretttf3/CS193-Final-Project---Workout-Tracker.git
@@ -90,10 +92,15 @@ java -cp out WorkoutTest
 
 See the full planning document: [Eisenhower Matrix.pdf](docs/Eisenhower%20Matrix.pdf)
 
+## Demo
+
+Video walkthrough: Link will be added after recording.
+
 ## Repository Structure
 
 ```text
 .
+├── .gitignore
 ├── README.md
 ├── src/
 │   ├── Main.java
@@ -102,7 +109,8 @@ See the full planning document: [Eisenhower Matrix.pdf](docs/Eisenhower%20Matrix
 │   └── WorkoutTest.java
 └── docs/
     ├── Eisenhower Matrix.pdf
-    └── System Diagram.drawio
+    ├── System Diagram.drawio
+    └── System Diagram.png
 ```
 
 ## Author
