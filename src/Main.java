@@ -1,7 +1,11 @@
-
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+
+    private static ArrayList<Workout> workouts = new ArrayList<>();
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -18,7 +22,7 @@ public class Main {
 
             switch (choice) {
                 case "1":
-                    System.out.println("Workout logging place holder.");
+                    logWorkout(scanner);
                     break;
                 case "2":
                     System.out.println("Workout history place holder.");
@@ -33,5 +37,35 @@ public class Main {
 
         scanner.close();
         System.out.println("Goodbye!");
+    }
+
+    private static void logWorkout(Scanner scanner) {
+        try {
+            System.out.print("Exercise name: ");
+            String exercise = scanner.nextLine();
+
+            System.out.print("Sets: ");
+            int sets = Integer.parseInt(scanner.nextLine());
+
+            System.out.print("Reps: ");
+            int reps = Integer.parseInt(scanner.nextLine());
+
+            System.out.print("Weight (lbs): ");
+            double weight = Double.parseDouble(scanner.nextLine());
+
+            System.out.print("Date (YYYY-MM-DD): ");
+            LocalDate date = LocalDate.parse(scanner.nextLine());
+
+            Workout workout = new Workout(
+                    exercise, sets, reps, weight, date);
+
+            workouts.add(workout);
+            System.out.println("Workout logged successfully.");
+
+        } catch (NumberFormatException | DateTimeParseException e) {
+            System.out.println("Invalid number or date.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
