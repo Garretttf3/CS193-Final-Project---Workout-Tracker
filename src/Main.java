@@ -123,8 +123,7 @@ public class Main {
         // Clear the list to avoid duplicates if this method runs again.
         workouts.clear();
 
-        try (BufferedReader reader =
-                new BufferedReader(new FileReader(FILE_NAME))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
 
             String line;
 

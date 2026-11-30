@@ -113,6 +113,10 @@ Video walkthrough: Link will be added after recording.
     └── System Diagram.png
 ```
 
+## Demo
+
+[Watch walkthrough](https://youtu.be/vOQIQw38A9w)
+
 ## Author
 
 [Garretttf3](https://github.com/Garretttf3)

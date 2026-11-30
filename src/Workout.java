@@ -7,8 +7,7 @@ public class Workout {
     private double weight;
     private LocalDate date;
 
-    public Workout(String exercise, int sets, int reps,
-                   double weight, LocalDate date) {
+    public Workout(String exercise, int sets, int reps, double weight, LocalDate date) {
         // Validate the workout here so invalid records cannot be stored.
         if (exercise == null || exercise.trim().isEmpty()) {
             throw new IllegalArgumentException("Invalid exercise name.");
