@@ -1,6 +1,6 @@
 # Workout Tracker
 
-A Java command-line application for logging workouts, saving exercise data, and reviewing workout history.
+A Java command-line application for logging workouts, saving exercise data, reviewing workout history, and displaying weekly statistics.
 
 ## The Problem
 
@@ -8,59 +8,80 @@ Workout progress is hard to measure when exercise details are scattered across n
 
 ## How It Works
 
-The version 1.0 plan focuses on three core jobs:
+The version 1.0 program focuses on four core jobs:
 
 - Log exercises with sets, repetitions, weights, and a workout date.
 - Store each workout in an ArrayList and save the records to a CSV file.
 - Load saved records and display previous workouts from the main menu.
+- Display weekly workout statistics, including total exercises, sets, repetitions, and lifting volume.
 
-The planned program flow is:
+The program flow is shown in the system diagram.
 
 Design source: [System Diagram.drawio](docs/System%20Diagram.drawio)
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** Java standard library, including `LocalDate`, file I/O, and `ArrayList`
+- **Libraries:** Java standard library, including `LocalDate`, file I/O, `ArrayList`, and `Scanner`
 - **Data storage:** CSV files
 - **External tools:** Git, GitHub, and draw.io
 
 ## Setup
 
-The project is currently in the planning and repository-setup stage, so there is not yet a runnable Java build. You can clone the repository and review the design documents now:
+The program can be compiled and run using Java. Clone the repository:
 
 ```bash
 git clone https://github.com/Garretttf3/CS193-Final-Project---Workout-Tracker.git
 cd CS193-Final-Project---Workout-Tracker
 ```
 
+Compile and run the program:
+
+```bash
+javac src/*.java
+java -cp src Main
+```
+
 ## Usage
 
-The command-line interface is planned to guide the user through a menu like this:
+The command-line interface guides the user through a menu like this:
 
 ```text
 Workout Tracker
-1. Log workout
-2. View workout history
-3. Exit
+1. Log Workout
+2. View Workout History
+3. Weekly Statistics
+4. Exit
 
 Choose an option: 1
-Exercise: Bench Press
+Exercise name: Bench Press
 Sets: 3
-Repetitions: 8
-Weight: 135
-Date: 2026-11-01
-Workout saved.
+Reps: 8
+Weight (lbs): 135
+Date (YYYY-MM-DD): 2026-11-30
+Workout logged successfully.
 ```
 
-Actual run commands and verified output will be added when the MVP is implemented.
+Users can select option 2 to view previous workouts or option 3 to display statistics for the current week. Workout records are saved to a CSV file and loaded when the program starts.
+
+## Testing
+
+The program is tested for valid and invalid workout inputs, saving and loading workout records, and calculating weekly statistics. Invalid inputs, such as negative or zero sets and repetitions, are rejected.
+
+Tests can be compiled and run using:
+
+```bash
+mkdir -p out
+javac -d out src/*.java tests/*.java
+java -cp out WorkoutTest
+```
 
 ## Roadmap
 
 The following version 2.0 features come directly from the "Schedule" quadrant of the project Eisenhower Matrix:
 
 - [ ] Track strength progress over time
-- [ ] Display weekly workout statistics
+- [x] Display weekly workout statistics
 - [ ] Create and save workout routines
 - [ ] Set personal fitness goals
 
@@ -72,7 +93,10 @@ See the full planning document: [Eisenhower Matrix.pdf](docs/Eisenhower%20Matrix
 .
 ├── README.md
 ├── src/
+│   ├── Main.java
+│   └── Workout.java
 ├── tests/
+│   └── WorkoutTest.java
 └── docs/
     ├── Eisenhower Matrix.pdf
     └── System Diagram.drawio
