@@ -9,6 +9,7 @@ public class Workout {
 
     public Workout(String exercise, int sets, int reps,
                    double weight, LocalDate date) {
+        // Validate the workout here so invalid records cannot be stored.
         if (exercise == null || exercise.trim().isEmpty()) {
             throw new IllegalArgumentException("Invalid exercise name.");
         }
@@ -17,9 +18,9 @@ public class Workout {
             throw new IllegalArgumentException("Invalid workout data.");
         }
 
+        // Commas are not allowed because the CSV file uses them to separate values.
         if (exercise.contains(",")) {
-            throw new IllegalArgumentException(
-                    "Exercise names cannot contain commas.");
+            throw new IllegalArgumentException("Exercise names cannot contain commas.");
         }
 
         this.exercise = exercise.trim();
@@ -49,8 +50,8 @@ public class Workout {
         return date;
     }
 
+    // Format workouts so they are easier to read in the history menu.
     public String toString() {
-        return date + " | " + exercise + " | " + sets
-                + " sets x " + reps + " reps | " + weight + " lbs";
+        return date + " | " + exercise + " | " + sets + " sets x " + reps + " reps | " + weight + " lbs";
     }
 }

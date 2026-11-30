@@ -28,6 +28,7 @@ public class WorkoutTest {
     private static void testInvalidWorkouts() {
         LocalDate date = LocalDate.now();
 
+        // Check invalid values individually to verify constructor validation.
         checkInvalid("Bench Press", 0, 8, 135, date);
         checkInvalid("Bench Press", -3, 8, 135, date);
         checkInvalid("Bench Press", 3, 0, 135, date);
@@ -39,13 +40,18 @@ public class WorkoutTest {
     }
 
     private static void testWeeklyStatistics() throws Exception {
+        // Use a separate directory to avoid changing real workout records.
         Path tempDir = Files.createTempDirectory("workout-test-");
 
         try {
             LocalDate monday = LocalDate.now().with(DayOfWeek.MONDAY);
             LocalDate lastWeek = monday.minusDays(7);
 
-            String input = "1\nBench Press\n3\n8\n135\n" + monday + "\n" + "1\nSquat\n3\n5\n185\n" + monday + "\n" + "1\nDeadlift\n2\n5\n225\n" + lastWeek + "\n" + "4\n";
+            // Include an older workout to test the weekly date filter.
+            String input = "1\nBench Press\n3\n8\n135\n" + monday + "\n"
+                    + "1\nSquat\n3\n5\n185\n" + monday + "\n"
+                    + "1\nDeadlift\n2\n5\n225\n" + lastWeek + "\n"
+                    + "4\n";
 
             String firstRun = runProgram(tempDir, input);
 
@@ -55,17 +61,15 @@ public class WorkoutTest {
             check(Files.exists(tempDir.resolve("workouts.csv")),
                     "CSV file created");
 
+            // Restart the program to verify saved records are loaded.
             String output = runProgram(tempDir, "3\n4\n");
 
-            check(output.contains("Exercises logged: 2"),
-                    "Weekly exercise count");
-            check(output.contains("Total sets: 6"),
-                    "Weekly sets");
-            check(output.contains("Total reps: 39"),
-                    "Weekly reps");
-            check(output.contains("Total volume: 6015.0 lbs"),
-                    "Weekly volume");
+            check(output.contains("Exercises logged: 2"), "Weekly exercise count");
+            check(output.contains("Total sets: 6"), "Weekly sets");
+            check(output.contains("Total reps: 39"), "Weekly reps");
+            check(output.contains("Total volume: 6015.0 lbs"), "Weekly volume");
 
+            // History should still include workouts outside the current week.
             String history = runProgram(tempDir, "2\n4\n");
 
             check(history.contains("Bench Press"), "Saved bench press");
@@ -73,44 +77,43 @@ public class WorkoutTest {
             check(history.contains("Deadlift"), "Saved deadlift");
 
         } finally {
+            // Remove test data even if one of the checks fails.
             Files.deleteIfExists(tempDir.resolve("workouts.csv"));
             Files.deleteIfExists(tempDir);
         }
     }
 
-    private static String runProgram(Path directory, String input)
-            throws Exception {
+    private static String runProgram(Path directory, String input) throws Exception {
 
         String classPath = new File("out").getAbsolutePath();
 
-        ProcessBuilder builder = new ProcessBuilder(
-                "java", "-cp", classPath, "Main");
+        // Run Main separately to test actual menu input and output.
+        ProcessBuilder builder = new ProcessBuilder("java", "-cp", classPath, "Main");
 
         builder.directory(directory.toFile());
         builder.redirectErrorStream(true);
 
         Process process = builder.start();
 
+        // Send the menu choices and workout information to the program.
         try (var writer = process.outputWriter()) {
             writer.write(input);
         }
 
-        String output = new String(
-                process.getInputStream().readAllBytes(),
-                StandardCharsets.UTF_8);
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
 
         int exitCode = process.waitFor();
 
+        // Show the program output if it crashes to make debugging easier.
         if (exitCode != 0) {
-            throw new AssertionError("Program exited with code " + exitCode + "\nProgram output:\n" + output);
+            throw new AssertionError("Program exited with code "
+                    + exitCode + "\nProgram output:\n" + output);
         }
 
         return output;
     }
 
-    private static void checkInvalid(String exercise, int sets,
-                                     int reps, double weight,
-                                     LocalDate date) {
+    private static void checkInvalid(String exercise, int sets, int reps, double weight, LocalDate date) {
         boolean rejected = false;
 
         try {
@@ -119,6 +122,7 @@ public class WorkoutTest {
             rejected = true;
         }
 
+        // Invalid inputs should always cause the constructor to reject them.
         check(rejected, "Invalid workout rejected");
     }
 
@@ -128,4 +132,3 @@ public class WorkoutTest {
         }
     }
 }
-

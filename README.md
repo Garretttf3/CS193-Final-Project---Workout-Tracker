@@ -19,6 +19,8 @@ The program flow is shown in the system diagram.
 
 Design source: [System Diagram.drawio](docs/System%20Diagram.drawio)
 
+![Workout Tracker System Diagram](docs/System%20Diagram.png)
+
 ## Tech Stack
 
 - **Language:** Java
@@ -78,10 +80,11 @@ java -cp out WorkoutTest
 
 ## Roadmap
 
-The following version 2.0 features come directly from the "Schedule" quadrant of the project Eisenhower Matrix:
-
-- [ ] Track strength progress over time
+- [x] Log exercises with sets, reps, weights, and dates
+- [x] Save and load workouts using CSV
+- [x] View previous workout history
 - [x] Display weekly workout statistics
+- [ ] Track strength progress over time
 - [ ] Create and save workout routines
 - [ ] Set personal fitness goals
 
